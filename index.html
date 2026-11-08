@@ -443,6 +443,91 @@
       .project-copy{padding:24px}
       .section-head{align-items:start;flex-direction:column}
     }
+    /* Art Style Atlas: featured wide card */
+    .atlas-feature{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+      margin-top:22px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:var(--paper);
+      box-shadow:0 10px 30px rgba(20,30,28,.06);
+      transition:transform .22s ease,box-shadow .22s ease;
+    }
+    .atlas-feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .atlas-feature:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+    .atlas-feature-copy{padding:clamp(28px,4.5vw,52px);align-self:center}
+    .atlas-feature .atlas-kicker{font-size:.73rem;letter-spacing:.14em;font-weight:800;color:var(--blue)}
+    .atlas-feature h3{
+      margin:12px 0 14px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.2rem,4vw,3.9rem);
+      font-weight:500;
+      letter-spacing:-.03em;
+      line-height:1.1;
+    }
+    .atlas-feature .atlas-tagline{margin:0 0 12px;font-size:1.13rem;font-weight:800;color:var(--ink)}
+    .atlas-feature .atlas-summary{margin:0 0 23px;max-width:38rem;color:#4c5550;font-size:.96rem}
+    .atlas-feature .atlas-cta{display:inline-block;color:var(--blue);font-weight:800;letter-spacing:.03em}
+    .atlas-feature-art{
+      position:relative;
+      min-height:330px;
+      overflow:hidden;
+      isolation:isolate;
+      background:#18283d;
+    }
+    .atlas-feature-art::before{
+      content:"";
+      position:absolute;
+      width:380px;height:380px;
+      top:-110px;right:-90px;
+      border:1px solid rgba(255,255,255,.17);
+      border-radius:50%;
+      box-shadow:0 0 0 54px rgba(255,255,255,.035),0 0 0 114px rgba(255,255,255,.035);
+    }
+    .atlas-swatch{
+      position:absolute;
+      top:50%;
+      width:28%;height:67%;
+      border:8px solid #fffdf9;
+      border-bottom-width:30px;
+      border-radius:3px;
+      box-shadow:0 15px 35px rgba(0,0,0,.3);
+    }
+    .atlas-swatch::after{
+      position:absolute;bottom:-25px;left:3px;
+      font:700 9px/1 ui-monospace,Menlo,monospace;
+      letter-spacing:.08em;color:#4b5158;
+    }
+    .atlas-swatch-line{
+      left:13%;z-index:1;transform:translateY(-42%) rotate(-14deg);
+      background:repeating-linear-gradient(33deg,#f1e9d3 0 8px,#263b5d 8px 11px,#f1e9d3 11px 22px);
+    }
+    .atlas-swatch-line::after{content:"01 / LINE"}
+    .atlas-swatch-color{
+      left:36%;z-index:3;transform:translateY(-51%) rotate(-1deg);
+      background:radial-gradient(circle at 65% 32%,#ffd064 0 20%,transparent 21%),linear-gradient(135deg,#eb6945 0 43%,#2458e8 43% 78%,#eecb90 78%);
+    }
+    .atlas-swatch-color::after{content:"02 / COLOR"}
+    .atlas-swatch-texture{
+      left:59%;z-index:2;transform:translateY(-40%) rotate(12deg);
+      background:radial-gradient(circle at 18% 22%,#f0bd91 0 4%,transparent 5%),radial-gradient(circle at 70% 70%,#e9ba7d 0 9%,transparent 10%),repeating-radial-gradient(circle at 50% 45%,#456b65 0 7px,#a7b4a0 8px 15px,#244440 16px 20px);
+    }
+    .atlas-swatch-texture::after{content:"03 / TEXTURE"}
+    .atlas-art-note{
+      position:absolute;right:19px;bottom:14px;z-index:5;
+      color:rgba(255,255,255,.79);
+      font:700 10px/1.3 ui-monospace,Menlo,monospace;
+      letter-spacing:.13em;
+    }
+    @media(max-width:740px){
+      .atlas-feature{grid-template-columns:1fr}
+      .atlas-feature-art{min-height:270px}
+      .atlas-swatch{width:27%;height:70%}
+    }
+    @media(prefers-reduced-motion:reduce){.atlas-feature{transition:none}}
+
   </style>
 </head>
 
@@ -544,6 +629,15 @@
           <p>研究、執筆、創作の最近の主な更新。気になるものから、のぞいてみてください。</p>
         </div>
         <div class="news-list">
+          <a class="news-item" href="https://aokikenichi.github.io/art-style-atlas/" target="_blank" rel="noopener noreferrer">
+            <time class="news-date" datetime="2026-11-08">2026.11.08</time>
+            <span class="news-body">
+              <span class="news-meta">ART / GENERATIVE AI</span>
+              <span class="news-title">Art Style Atlas v1.0を公開</span>
+              <span class="news-desc">画風を、名前から特徴へ。線・色・質感などから50の画風を探索するビジュアルアトラス。</span>
+            </span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="news-item" href="https://aokikenichi.github.io/CRITT/museum/" target="_blank" rel="noopener noreferrer">
             <time class="news-date" datetime="2026-11-02">2026.11.02</time>
             <span class="news-body">
@@ -590,7 +684,7 @@
             <span class="news-arrow" aria-hidden="true">→</span>
           </a>
         </div>
-        <p class="news-foot">※ この5件は最近の主な活動を選んだもので、すべての更新履歴ではありません。</p>
+        <p class="news-foot">※ この6件は最近の主な活動を選んだもので、すべての更新履歴ではありません。</p>
       </div>
     </section>
 
@@ -649,6 +743,24 @@
             </div>
           </a>
         </div>
+        <a class="atlas-feature" href="https://aokikenichi.github.io/art-style-atlas/" target="_blank" rel="noopener noreferrer" aria-label="Art Style Atlas：画風を、名前から特徴へ。サイトを開く">
+          <div class="atlas-feature-copy">
+            <div class="atlas-kicker">ART / VISUAL LANGUAGE / GENERATIVE AI</div>
+            <h3>Art Style Atlas</h3>
+            <p class="atlas-tagline">画風を、名前から特徴へ。</p>
+            <p class="atlas-summary">
+              画風を線・色・質感・形・陰影から読み解くビジュアルアトラス。
+              50の画風を探索し、画像生成の表現を広げるためのガイドです。
+            </p>
+            <span class="atlas-cta">EXPLORE THE ATLAS →</span>
+          </div>
+          <div class="atlas-feature-art" aria-hidden="true">
+            <div class="atlas-swatch atlas-swatch-line"></div>
+            <div class="atlas-swatch atlas-swatch-color"></div>
+            <div class="atlas-swatch atlas-swatch-texture"></div>
+            <span class="atlas-art-note">50 STYLES / v1.0</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -696,6 +808,10 @@
               <a class="link-item" href="https://aokikenichi.github.io/CRITT/" target="_blank" rel="noopener noreferrer">
                 <strong>CRITT</strong>
                 <span>クリケットを、物語とAIでひらく。</span>
+              </a>
+              <a class="link-item" href="https://aokikenichi.github.io/art-style-atlas/" target="_blank" rel="noopener noreferrer">
+                <strong>Art Style Atlas</strong>
+                <span>線・色・質感などの特徴から50の画風を探す、画像生成のためのビジュアルアトラス。</span>
               </a>
               <a class="link-item" href="https://aokikenichi.github.io/SocialSimulacraSocialObservatory/" target="_blank" rel="noopener noreferrer">
                 <strong>社会シミュラクラ観測所</strong>
