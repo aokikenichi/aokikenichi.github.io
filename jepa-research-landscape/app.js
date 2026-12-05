@@ -115,7 +115,9 @@ function shell(c){
   masthead.querySelectorAll('[data-lang]').forEach(button=>button.onclick=()=>c.set({lang:button.dataset.lang==='en'?'en':null},{replace:true}));
   footer.innerHTML=`<div class="shell footer"><div>JEPA Research Landscape <span class="muted">·</span> ${esc(site.version)} <span class="muted">·</span> ${esc(site.asOf)}</div>
     <nav class="footlinks" aria-label="${t('補足情報','Resources')}">${link('glossary',t('用語集','Glossary'))} ${link('about',t('調査方法・制約','About the data'))}
-    <a href="./data/papers.csv" download>${t('論文CSV','Paper CSV')}</a></nav></div>`;
+    <a href="./data/papers.csv" download>${t('論文CSV','Paper CSV')}</a>
+    <a href="../successor-representation-landscape/" lang="en">Successor Representation Research Landscape</a>
+    <a href="../" lang="en">Kenichi Aoki | Index</a></nav></div>`;
 }
 function withShell(html){main.innerHTML=`<div class="shell">${html}</div>`;}
 function home(c){

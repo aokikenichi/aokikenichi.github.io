@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" role="img" aria-labelledby="title desc">
+<title id="title">状態遷移とサクセサ行列</title>
+<desc id="desc">AからBに進み、BとCからDに進む。Dには自己ループがある。割引率0.5の、時刻0を含むサクセサ行列を表示。</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#235165"/><stop offset="1" stop-color="#17354a"/></radialGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#a3e8df" opacity=".10"/></pattern>
+ <marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#8ee2d4"/></marker>
+</defs>
+<rect width="640" height="500" fill="url(#bg)"/><rect width="640" height="500" fill="url(#grid)"/>
+<g font-family="system-ui,sans-serif" fill="#e7f7f4">
+<text x="320" y="65" font-size="27" font-weight="700" text-anchor="middle">The Predictive Map</text>
+<path d="M51 88H589" stroke="#8ee2d4" opacity=".55"/>
+<text x="155" y="145" font-size="20" text-anchor="middle">State transitions</text>
+<text x="444" y="145" font-size="20" text-anchor="middle">Successor matrix</text>
+<g fill="none" stroke="#8ee2d4" stroke-width="2.5" marker-end="url(#arrow)">
+<path d="M97 223H143"/><path d="M176 246L197 310"/><path d="M97 338H177"/><path d="M221 322C275 277 289 373 226 354"/>
+</g>
+<circle cx="73" cy="223" r="22" fill="#1d4758" stroke="#8ee2d4" stroke-width="2"/><text x="73" y="230" font-size="20" font-weight="700" text-anchor="middle">A</text>
+<circle cx="168" cy="223" r="22" fill="#1d4758" stroke="#8ee2d4" stroke-width="2"/><text x="168" y="230" font-size="20" font-weight="700" text-anchor="middle">B</text>
+<circle cx="73" cy="338" r="22" fill="#1d4758" stroke="#8ee2d4" stroke-width="2"/><text x="73" y="345" font-size="20" font-weight="700" text-anchor="middle">C</text>
+<circle cx="202" cy="338" r="22" fill="#1d4758" stroke="#8ee2d4" stroke-width="2"/><text x="202" y="345" font-size="20" font-weight="700" text-anchor="middle">D</text>
+<text x="358" y="181" text-anchor="middle" font-size="18">A</text><text x="313" y="223" text-anchor="middle" font-size="18">A</text>
+<text x="414" y="181" text-anchor="middle" font-size="18">B</text><text x="313" y="276" text-anchor="middle" font-size="18">B</text>
+<text x="470" y="181" text-anchor="middle" font-size="18">C</text><text x="313" y="329" text-anchor="middle" font-size="18">C</text>
+<text x="526" y="181" text-anchor="middle" font-size="18">D</text><text x="313" y="382" text-anchor="middle" font-size="18">D</text>
+<rect x="332" y="195" width="52" height="47" rx="5" fill="#89cebf"/><text x="358" y="225" text-anchor="middle" font-size="18" fill="#17354a">1</text>
+<rect x="388" y="195" width="52" height="47" rx="5" fill="#3b7b85"/><text x="414" y="225" text-anchor="middle" font-size="18" fill="#fff">0.5</text>
+<rect x="444" y="195" width="52" height="47" rx="5" fill="#254a5e"/><text x="470" y="225" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="500" y="195" width="52" height="47" rx="5" fill="#3b7b85"/><text x="526" y="225" text-anchor="middle" font-size="18" fill="#fff">0.5</text>
+<rect x="332" y="248" width="52" height="47" rx="5" fill="#254a5e"/><text x="358" y="278" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="388" y="248" width="52" height="47" rx="5" fill="#89cebf"/><text x="414" y="278" text-anchor="middle" font-size="18" fill="#17354a">1</text>
+<rect x="444" y="248" width="52" height="47" rx="5" fill="#254a5e"/><text x="470" y="278" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="500" y="248" width="52" height="47" rx="5" fill="#89cebf"/><text x="526" y="278" text-anchor="middle" font-size="18" fill="#17354a">1</text>
+<rect x="332" y="301" width="52" height="47" rx="5" fill="#254a5e"/><text x="358" y="331" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="388" y="301" width="52" height="47" rx="5" fill="#254a5e"/><text x="414" y="331" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="444" y="301" width="52" height="47" rx="5" fill="#89cebf"/><text x="470" y="331" text-anchor="middle" font-size="18" fill="#17354a">1</text>
+<rect x="500" y="301" width="52" height="47" rx="5" fill="#89cebf"/><text x="526" y="331" text-anchor="middle" font-size="18" fill="#17354a">1</text>
+<rect x="332" y="354" width="52" height="47" rx="5" fill="#254a5e"/><text x="358" y="384" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="388" y="354" width="52" height="47" rx="5" fill="#254a5e"/><text x="414" y="384" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="444" y="354" width="52" height="47" rx="5" fill="#254a5e"/><text x="470" y="384" text-anchor="middle" font-size="18" fill="#e7f7f4">0</text>
+<rect x="500" y="354" width="52" height="47" rx="5" fill="#d5f4e7"/><text x="526" y="384" text-anchor="middle" font-size="18" fill="#17354a">2</text>
+<path d="M51 427H589" stroke="#8ee2d4" opacity=".55"/><text x="320" y="462" font-size="18" text-anchor="middle">Discounted occupancy · γ = 0.5</text></g></svg>
