@@ -210,3 +210,7 @@ tbody tr:nth-child(even){background:#f7f9fb}
 @media(max-width:760px){
   .filters label:has(#filter-community),.filters label:has(#filter-paper){flex:1 0 100%}
 }
+
+/* Cross-site research series navigation */
+.series-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;padding-block:7px;font-size:.83rem;border-top:1px solid var(--line)}
+.series-nav a{color:var(--accent);text-decoration:none;font-weight:650;padding-block:4px}.series-nav a:hover{text-decoration:underline}.series-nav a[aria-current]{text-decoration:underline}.series-label{color:var(--muted);font-weight:600}.series-footer{padding-bottom:20px}

@@ -97,6 +97,10 @@ function context(route,id,params){
   return {lang,t,tr,localized,fmt,url,set,link,paper,article,heading,group,groupText,codeState,route,id,params,site,get,main:mark,esc,
     graphText:{reset:t('位置を戻す','Reset view'),plus:t('拡大','Zoom in'),minus:t('縮小','Zoom out')}};
 }
+function seriesLinks(t){
+  const base='https://aokikenichi.github.io/';
+  return `<a href="${base}">${t('個人サイトへ戻る','Back to personal site')}</a><span class="series-label">${t('研究シリーズ','Research Landscape')}</span><a href="${base}jepa-research-landscape/" aria-current="true">JEPA</a><a href="${base}successor-representation-landscape/">SR</a><a href="${base}active-inference-research-landscape/">${t('能動推論','Active Inference')}</a>`;
+}
 function shell(c){
   const {t,url,route,lang,link}=c;
   document.documentElement.lang=lang;
@@ -106,7 +110,7 @@ function shell(c){
     <div class="toolbar-right"><button class="button menu-button" type="button" id="menu" aria-expanded="false" aria-controls="nav">${t('メニュー','Menu')}</button>
     <div class="lang" role="group" aria-label="${t('表示言語','Display language')}">
     <button type="button" data-lang="ja" lang="ja" aria-pressed="${lang==='ja'}">日本語</button>
-    <button type="button" data-lang="en" lang="en" aria-pressed="${lang==='en'}">EN</button></div></div></div>`;
+    <button type="button" data-lang="en" lang="en" aria-pressed="${lang==='en'}">EN</button></div></div></div><nav class="shell series-nav" aria-label="${t('研究シリーズと個人サイト','Research series and personal site')}">${seriesLinks(t)}</nav>`;
   masthead.querySelector('#menu').onclick=event=>{
     const open=event.currentTarget.getAttribute('aria-expanded')!=='true';
     event.currentTarget.setAttribute('aria-expanded',String(open));
@@ -116,8 +120,7 @@ function shell(c){
   footer.innerHTML=`<div class="shell footer"><div>JEPA Research Landscape <span class="muted">·</span> ${esc(site.version)} <span class="muted">·</span> ${esc(site.asOf)}</div>
     <nav class="footlinks" aria-label="${t('補足情報','Resources')}">${link('glossary',t('用語集','Glossary'))} ${link('about',t('調査方法・制約','About the data'))}
     <a href="./data/papers.csv" download>${t('論文CSV','Paper CSV')}</a>
-    <a href="../successor-representation-landscape/" lang="en">Successor Representation Research Landscape</a>
-    <a href="../" lang="en">Kenichi Aoki | Index</a></nav></div>`;
+    </nav></div><nav class="shell series-nav series-footer" aria-label="${t('研究シリーズと個人サイト','Research series and personal site')}">${seriesLinks(t)}</nav>`;
 }
 function withShell(html){main.innerHTML=`<div class="shell">${html}</div>`;}
 function home(c){
