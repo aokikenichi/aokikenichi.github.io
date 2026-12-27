@@ -624,9 +624,7 @@ main:has(.screen.wide) { animation: none; }
 
 .portal-return { margin: .5rem 0; font-size: .875rem; }
 .portal-return a { text-decoration: underline; text-underline-offset: 3px; }
-.film-original { margin: 0 0 2rem; }
 .plate-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
-.film-original summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
 </style>
 <body><a href="#content" class="skip">本文へ</a>
 <header><a class="brand" href="#home"><i></i>Personal Reading Analytics</a><span id="edition"></span><button id="menu" aria-expanded="false" aria-controls="nav">目次　☰</button></header><p class="portal-return"><a href="../index.html">← 個人活動ポータル</a></p><nav id="nav" hidden></nav>
@@ -926,18 +924,7 @@ function home() {
         "。レビューには読了以外の2件を含みます。" +
         partial,
     ) +
-    `<section class="film" aria-labelledby="main-film-title">
-       <div><div class="meta">Motion Graphics　/　01:15　無音</div>
-         <h2 id="main-film-title">My Intellectual Journey<br><em>Beyond the Books</em></h2>
-         <p>読書の記録と、レビューに現れた問いをたどる75秒の映像。</p>
-         <small><a href="#methodology">Methodology　分析方法と限界を読む →</a></small>
-       </div>
-       <div class="screen"><video controls playsinline preload="none" poster="beyond-poster.jpg" aria-labelledby="main-film-title" src="beyond-the-books.mp4">動画の再生にはH.264対応のブラウザが必要です。</video>
-         <button type="button" class="expand">全画面で見る</button>
-       </div>
-     </section>
-     <details class="film-original"><summary>オリジナル動画 · A Life Through Books（60秒）</summary>
-     <section class="film" aria-labelledby="film-title">
+    `<section class="film" aria-labelledby="film-title">
        <div>
          <div class="meta">Motion Graphics　/　01:00　無音</div>
          <h2 id="film-title">My Intellectual Journey<br><em>A Life Through Books</em></h2>
@@ -948,7 +935,6 @@ function home() {
          <button type="button" class="expand">全画面で見る</button>
        </div>
      </section>
-     </details>
      <section aria-labelledby="plate-title"><h2 id="plate-title">インフォグラフィックス</h2>
      <p>集計から図版を生成し、PNG（2160 × 2700）で保存できます。</p>
      <ul class="plate-list">
