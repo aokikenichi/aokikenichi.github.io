@@ -1,0 +1,2039 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'"><title>Personal Reading Analytics v1.0 — My Intellectual Journey</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<link rel="canonical" href="https://aokikenichi.github.io/personal-reading-analytics/">
+<meta name="description" content="5,032件の登録と2,453件の読了から、知的関心の変遷を可視化と映像でたどる読書データ展示。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal Reading Analytics v1.0 — My Intellectual Journey">
+<meta property="og:description" content="5,032件の登録と2,453件の読了から、知的関心の変遷を可視化と映像でたどる読書データ展示。">
+<meta property="og:url" content="https://aokikenichi.github.io/personal-reading-analytics/">
+<meta property="og:image" content="https://aokikenichi.github.io/personal-reading-analytics/reading-card.jpg">
+<meta property="og:image:alt" content="My Intellectual Journey の映像サムネイル"><style>* {
+  box-sizing: border-box;
+}
+html {
+  --ink: #182824;
+  --paper: #faf8f0;
+  --red: #b5331c;
+  --rule: #c9cabf;
+  --serif: Georgia, "Times New Roman", "Yu Mincho", "Noto Serif CJK JP", serif;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.75 Arial,
+    "Hiragino Sans",
+    "Noto Sans CJK JP",
+    sans;
+}
+body {
+  width: min(1320px, 91%);
+  margin: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input,
+.cta {
+  color: inherit;
+  font: inherit;
+  border: 1px solid #959b92;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 44px;
+  max-width: 100%;
+}
+input {
+  cursor: text;
+}
+button:hover,
+a:hover,
+select:hover {
+  color: var(--red);
+}
+button:hover {
+  border-color: currentColor;
+}
+button[aria-pressed="true"],
+.cta {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.cta:hover {
+  background: var(--red);
+  color: white;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #126cc0;
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+}
+.skip:focus {
+  top: 0;
+  background: white;
+}
+header,
+footer,
+.line,
+.tools,
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  height: 84px;
+  border-bottom: 2px solid;
+}
+footer {
+  border-top: 1px solid;
+  margin: 65px 0 30px;
+  padding-top: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  font: bold 22px var(--serif);
+  letter-spacing: -0.6px;
+}
+.brand i {
+  width: 27px;
+  height: 26px;
+  background: linear-gradient(
+    75deg,
+    transparent 55%,
+    var(--red) 56% 73%,
+    transparent 74%
+  );
+  border-left: 6px solid;
+  box-shadow:
+    inset 3px 0 var(--paper),
+    inset 8px 0 var(--ink);
+}
+#edition {
+  margin-left: auto;
+  font-size: 12px;
+}
+#menu {
+  border: 0;
+  font-weight: bold;
+  padding-right: 0;
+}
+nav,
+.contents,
+.pair,
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5%;
+}
+[hidden] {
+  display: none !important;
+}
+nav {
+  padding: 22px 0;
+  border-bottom: 2px solid;
+}
+.entry {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.entry strong {
+  font: 25px var(--serif);
+}
+.entry span:last-child {
+  margin-left: auto;
+}
+.meta,
+.num {
+  font: bold 12px/1.5 monospace;
+  letter-spacing: 0.11em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+.hero {
+  grid-template-columns: 45% 52%;
+  gap: 3%;
+  align-items: center;
+  margin: 42px 0;
+}
+.hero canvas {
+  width: 100%;
+  aspect-ratio: 1.22;
+}
+.hero h1 {
+  font-size: clamp(65px, 7.4vw, 109px);
+  letter-spacing: -0.06em;
+  line-height: 0.93;
+  margin: 24px 0 16px;
+}
+em {
+  font-weight: normal;
+  color: var(--red);
+}
+h1,
+h2,
+h3,
+.big {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(42px, 6vw, 90px);
+  margin: 12px 0;
+}
+h2 {
+  font-size: clamp(29px, 3.4vw, 53px);
+  margin: 24px 0;
+}
+h3 {
+  font-size: 24px;
+  margin: 26px 0 12px;
+}
+.subtitle {
+  font: italic clamp(21px, 2.3vw, 34px) var(--serif);
+}
+p {
+  max-width: 48em;
+  line-height: 1.9;
+}
+small,
+.note {
+  display: block;
+  font-size: 14px;
+  color: #495650;
+  line-height: 1.8;
+}
+.cta {
+  display: inline-block;
+  padding: 11px 22px;
+  margin-top: 8px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 24px 0;
+  border-block: 1px solid;
+}
+.stats > div + div {
+  padding-left: 12%;
+  border-left: 1px solid var(--rule);
+}
+.big {
+  font-size: clamp(40px, 5vw, 80px);
+  font-variant-numeric: tabular-nums;
+}
+.intro,
+section {
+  margin-top: 48px;
+}
+section {
+  border-top: 1px solid;
+  padding-top: 12px;
+}
+.tools {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 22px 0;
+}
+.tools label {
+  font-size: 13px;
+}
+.tools button:last-child.reset {
+  margin-left: auto;
+}
+.row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(115px, 34%) 1fr auto;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.row b {
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  height: 12px;
+  background: #ebe8df;
+}
+.bar i {
+  display: block;
+  height: 100%;
+}
+.map {
+  position: relative;
+  height: clamp(395px, 40vw, 540px);
+}
+.map button {
+  position: absolute;
+  border: 2px solid var(--paper);
+  color: white;
+  border-radius: 0;
+  text-align: left;
+  padding: 10px;
+  line-height: 1.35;
+  font-weight: bold;
+  overflow: hidden;
+}
+.map button:hover {
+  filter: brightness(1.12);
+}
+.map b {
+  display: block;
+  font: 36px var(--serif);
+}
+.key {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.key i {
+  display: inline-block;
+  background: var(--c);
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+}
+.key button {
+  font-size: 13px;
+}
+.heat {
+  display: grid;
+  grid-template-columns: 56px repeat(12, 1fr);
+  gap: 3px;
+  align-items: center;
+  font: 13px monospace;
+  text-align: center;
+}
+.heat button {
+  padding: 0;
+  border: none;
+  min-height: 38px;
+  font: inherit;
+}
+.heat button:hover {
+  outline: 2px solid var(--ink);
+}
+.focus {
+  border-left: 4px solid var(--red);
+  background: #eeebe1;
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+.chart {
+  display: flex;
+  align-items: end;
+  height: 300px;
+  gap: 1%;
+  border-bottom: 1px solid;
+  margin: 40px 0 48px;
+}
+.col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  text-align: center;
+  font-size: 13px;
+}
+.col button {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+.col button:hover {
+  outline: 2px solid black;
+  z-index: 1;
+}
+.col span {
+  position: absolute;
+  top: 103%;
+  width: 100%;
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+#shelf {
+  cursor: crosshair;
+}
+.detail {
+  overflow-wrap: anywhere;
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  background: #efebdf;
+  padding: 13px;
+  border-left: 4px solid var(--red);
+  margin: 12px 0;
+}
+.story {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7%;
+  align-items: center;
+  padding: 5% 0;
+}
+.story .big {
+  color: var(--red);
+  font-size: clamp(48px, 8vw, 115px);
+}
+.story a,
+.note a,
+p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#tip {
+  background: var(--ink);
+  color: white;
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  max-width: min(320px, 90vw);
+  padding: 6px 11px;
+  font-size: 14px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 10px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+svg {
+  width: 100%;
+  display: block;
+}
+summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+details {
+  border-bottom: 1px solid var(--rule);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  main {
+    animation: appear 0.32s;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.4;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 800px) {
+  nav,
+  .contents,
+  .pair,
+  .hero,
+  .story {
+    display: block;
+  }
+  .hero {
+    margin: 24px 0;
+  }
+  .hero canvas {
+    aspect-ratio: 1.6;
+    margin-top: 25px;
+  }
+  .hero h1 {
+    font-size: clamp(56px, 15vw, 90px);
+  }
+  .brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  header {
+    height: 65px;
+    gap: 3px;
+  }
+  #menu {
+    padding: 4px;
+    font-size: 13px;
+  }
+  #edition {
+    display: none;
+  }
+  .stats {
+    padding: 15px 0;
+    font-size: 12px;
+  }
+  .stats .big {
+    font-size: 9vw;
+  }
+  .entry strong {
+    font-size: 21px;
+  }
+  .intro,
+  section {
+    margin-top: 32px;
+  }
+  .heat {
+    gap: 2px;
+    grid-template-columns: 42px repeat(12, 1fr);
+    font-size: 11px;
+  }
+  .heat button {
+    min-height: 34px;
+  }
+  .map button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .map b {
+    font-size: 22px;
+  }
+  .map {
+    height: 430px;
+  }
+  .chart .col {
+    font-size: 11px;
+  }
+  .tools button,
+  .key button,
+  select {
+    padding: 7px 9px;
+  }
+  .story .big {
+    margin-top: 16px;
+  }
+  .row {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+  footer {
+    font-size: 14px;
+  }
+}
+.film {
+  margin: 3rem 0;
+  padding: 2.5rem 0;
+  border-block: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 35% minmax(0,1fr);
+  align-items: center;
+  gap: 4%;
+}
+.film h2 { font-size: clamp(28px, 3.1vw, 43px); margin: .4em 0; }
+.film em { font-size: .74em; }
+.film video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--paper); }
+.film a { text-decoration: underline; text-underline-offset: 4px; }
+.film video:focus-visible { outline: 3px solid #126cc0; }
+@media (max-width: 900px) {
+  .film { grid-template-columns: 1fr; gap: 1.3rem; margin: 2rem 0; padding: 1.5rem 0; }
+}
+.screen { min-width: 0; text-align: right; }
+.screen .expand { font-size: 14px; min-height: 44px; border: none; padding-right: 4px; }
+.screen.wide { position: fixed; inset: 0; z-index: 100; background: #101813; }
+.screen.wide video { width: 100%; height: 100%; object-fit: contain; background: #101813; }
+.screen.wide .expand { position: absolute; right: 12px; top: 12px; padding: 8px 16px; background: var(--paper); }
+body:has(.screen.wide) { overflow: hidden; }
+main:has(.screen.wide) { animation: none; }
+
+/* Bookshelf Mosaic */
+.shelfLegend { font-size: 14px; }
+.shelfLegend .key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  margin: 8px 0 18px;
+}
+.shelfLegend .key button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 6px 9px;
+  border-color: var(--rule);
+}
+.shelfLegend .key b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.shelfLegend .key i { flex: none; width: 14px; height: 20px; }
+.shelfLegend .key button[aria-pressed=true] {
+  color: var(--ink);
+  background: #efece0;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.shelfGrid { position: relative; }
+.shelfGrid #shelf { cursor: pointer; }
+.shelfGrid i {
+  position: absolute;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px white, 0 0 0 2px var(--ink);
+}
+#hoverTile { background: #ffffff55; box-shadow: inset 0 0 0 2px white; }
+#info { max-height: 36vh; overflow: auto; font-size: 14px; line-height: 1.55; }
+#info > div:first-child { font-size: 13px; font-variant-numeric: tabular-nums; }
+#info > span { font-size: 18px; font-weight: bold; }
+#info small { display: inline; margin-right: 8px; font-size: 12px; font-weight: normal; }
+.shelfFacts { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 24px; margin-top: 5px; }
+@media(max-width: 650px) {
+  .shelfFacts { grid-template-columns: 1fr; }
+  #info { padding: 9px; }
+  #info > span { font-size: 16px; }
+  .shelfLegend .key { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .shelfLegend .key button { font-size: 12px; padding: 4px; flex-wrap: wrap; }
+  .shelfLegend .key i { width: 10px; height: 15px; margin-right: 4px; }
+  .shelfLegend .key b { white-space: nowrap; }
+}
+
+.portal-return { margin: .5rem 0; font-size: .875rem; }
+.portal-return a { text-decoration: underline; text-underline-offset: 3px; }
+.film-original { margin: 0 0 2rem; }
+.plate-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+.film-original summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+</style>
+<body><a href="#content" class="skip">本文へ</a>
+<header><a class="brand" href="#home"><i></i>Personal Reading Analytics</a><span id="edition"></span><button id="menu" aria-expanded="false" aria-controls="nav">目次　☰</button></header><p class="portal-return"><a href="../index.html">← 個人活動ポータル</a></p><nav id="nav" hidden></nav>
+<main id="content" tabindex="-1"></main><footer></footer><div id="tip" hidden></div>
+<script>const D={"names":["数理・データ","情報・技術","心・言語・学び","歴史・思想","政治・社会・法","経済・経営","自然・健康","文学・芸術・表現","スポーツ・ゲーム","保留","対象外"],"date":"2026-12-12","status":{"読み終わった":2453,"未設定":2433,"積読":103,"読みたい":35,"いま読んでる":8},"ratings":{"3":696,"5":400,"2":97,"4":1079,"":2755,"1":5},"reviews":[[1263,526,[40,105,253,125,138,67],[281,31,64,287,705,138,44,235]],[166,103,[17,41,64,26,32,5],[60,2,8,31,109,32,14,43]],[148,66,[1,24,36,12,21,3],[51,3,7,29,86,21,5,26]],[126,52,[3,7,22,16,12,8],[25,5,6,30,65,12,5,23]],[110,46,[0,1,27,13,8,2],[14,0,10,20,61,8,1,27]],[118,29,[3,2,12,8,8,2],[17,0,8,27,63,8,2,21]],[214,96,[10,18,48,14,32,6],[51,6,7,59,113,32,11,40]],[38,17,[5,4,11,2,4,2],[8,4,2,12,22,4,2,7]],[297,102,[1,5,27,30,17,38],[45,9,14,71,158,17,2,41]],[34,13,[0,3,5,4,4,0],[7,1,2,6,23,4,2,6]],[12,2,[0,0,1,0,0,1],[3,1,0,2,5,0,0,1]]],"issues":["結論を支える証拠は十分か","理論から実装や現場へ移れるか","何を先に読み、どこまで理解できるか","書名や期待と実際の焦点は合うか","他書や別分野とどうつながるか","表現や構成が読後感をどう左右するか"],"sets":[{"n":5032,"r":1263,"f":[347,417,535,681,813,844,268,901,162,63,1],"years":{"2017":{"n":0,"r":0,"f":[0,0,0,0,0,0,0,0,0,0,0],"months":[0,0,0,0,0,0,0,0,0,0,0,0]},"2018":{"n":223,"r":140,"f":[32,24,16,17,24,37,4,51,15,2,1],"months":[0,0,0,0,0,66,26,22,23,28,40,18]},"2019":{"n":319,"r":161,"f":[32,19,34,21,47,77,7,65,12,5,0],"months":[25,20,17,22,10,15,21,35,35,31,51,37]},"2020":{"n":456,"r":212,"f":[37,44,45,59,57,113,19,68,12,2,0],"months":[35,72,66,7,8,29,22,19,22,59,75,42]},"2021":{"n":692,"r":336,"f":[70,52,79,85,92,118,54,101,30,11,0],"months":[83,59,50,54,47,57,70,39,56,46,46,85]},"2022":{"n":770,"r":227,"f":[46,50,69,120,150,140,59,112,18,6,0],"months":[56,58,88,48,34,49,66,62,75,65,102,67]},"2023":{"n":805,"r":66,"f":[40,64,86,107,140,118,57,150,25,18,0],"months":[89,112,76,22,57,28,91,22,110,106,63,29]},"2024":{"n":632,"r":62,"f":[51,56,64,85,101,96,23,129,20,7,0],"months":[44,30,76,53,62,65,44,67,40,44,59,48]},"2025":{"n":621,"r":37,"f":[20,56,82,98,116,86,24,112,19,8,0],"months":[106,32,99,91,9,51,19,39,59,14,40,62]},"2026":{"n":514,"r":22,"f":[19,52,60,89,86,59,21,113,11,4,0],"months":[63,63,36,42,34,63,48,31,49,37,47,1]}},"sub":[{"数学":108,"統計・確率":75,"データ分析・因果推論":164},{"人工知能・機械学習":263,"コンピュータ・ソフトウェア":90,"工学・技術社会":64},{"認知・心理・脳科学":172,"言語・コミュニケーション":117,"学び・思考法":246},{"歴史・文明":424,"哲学・思想・宗教":257},{"政治・国際関係":453,"社会・メディア":286,"法・犯罪・制度":74},{"経済・政策":323,"経営・組織・働き方":328,"マーケティング・顧客":97,"金融・投資・会計":96},{"物理・宇宙":63,"生命・地球・環境":124,"医療・健康":81},{"文学作品・物語":563,"文学・文化批評":144,"芸術・デザイン・可視化":194},{"スポーツ・観戦":122,"ゲーム・遊び":40}]},{"n":2453,"r":1261,"f":[244,281,256,255,241,375,73,644,60,23,1],"years":{"2017":{"n":1,"r":0,"f":[0,0,0,1,0,0,0,0,0,0,0],"months":[1,0,0,0,0,0,0,0,0,0,0,0]},"2018":{"n":82,"r":77,"f":[9,11,3,5,5,10,0,28,9,1,1],"months":[2,0,0,0,0,6,13,6,10,18,12,15]},"2019":{"n":142,"r":137,"f":[17,7,6,7,16,35,0,51,1,2,0],"months":[7,5,7,15,13,13,12,28,7,8,12,15]},"2020":{"n":191,"r":190,"f":[21,27,18,12,14,54,5,35,3,2,0],"months":[22,21,16,4,11,8,5,11,10,21,31,31]},"2021":{"n":381,"r":370,"f":[58,49,48,35,32,50,20,76,11,2,0],"months":[34,28,30,31,40,31,32,31,30,33,30,31]},"2022":{"n":375,"r":273,"f":[44,37,31,55,51,51,11,78,13,4,0],"months":[34,28,31,32,31,30,32,32,30,32,31,32]},"2023":{"n":380,"r":78,"f":[33,27,33,35,46,53,19,120,10,4,0],"months":[31,28,34,30,31,32,31,31,30,33,38,31]},"2024":{"n":370,"r":64,"f":[37,46,41,43,34,53,5,100,6,5,0],"months":[31,29,30,37,31,28,26,33,29,27,30,39]},"2025":{"n":292,"r":45,"f":[14,47,49,28,24,41,8,77,3,1,0],"months":[32,37,31,26,18,30,25,30,21,21,6,15]},"2026":{"n":239,"r":27,"f":[11,30,27,34,19,28,5,79,4,2,0],"months":[25,28,32,19,30,12,14,11,25,26,17,0]}},"sub":[{"数学":50,"統計・確率":58,"データ分析・因果推論":136},{"人工知能・機械学習":188,"コンピュータ・ソフトウェア":60,"工学・技術社会":33},{"認知・心理・脳科学":89,"言語・コミュニケーション":51,"学び・思考法":116},{"歴史・文明":134,"哲学・思想・宗教":121},{"政治・国際関係":133,"社会・メディア":89,"法・犯罪・制度":19},{"経済・政策":123,"経営・組織・働き方":152,"マーケティング・顧客":60,"金融・投資・会計":40},{"物理・宇宙":18,"生命・地球・環境":36,"医療・健康":19},{"文学作品・物語":476,"文学・文化批評":61,"芸術・デザイン・可視化":107},{"スポーツ・観戦":38,"ゲーム・遊び":22}]}],"groups":[{"n":1893,"missing":5,"freq":{"5":26,"4":33,"3":51,"1":1615,"2":168},"span":{"2":146,"6":4,"1":1689,"3":45,"5":3,"4":6},"matrix":[[168,209,170,144,155,258,57,390,48],[42,32,33,44,24,56,9,82,12],[14,22,15,7,14,28,5,46,0],[13,7,12,20,14,17,1,48,0],[7,10,26,38,32,16,1,78,0]]},{"n":283,"missing":12,"freq":{"5":71,"3":27,"1":141,"2":37,"4":7},"span":{"9":15,"8":8,"7":10,"5":11,"6":9,"4":10,"3":23,"1":155,"2":42},"matrix":[[7,11,19,11,11,20,11,40,8],[3,9,16,5,13,8,4,12,3],[9,15,11,7,1,10,3,20,4],[3,10,1,3,0,8,1,2,0],[222,236,208,227,215,324,54,567,45]]}],"periods":[[[1089,89,97,29,65,52,120,30,50,14],[1042,59,120,35,69,50,99,15,42,10]],[[1089,113,111,76,81,94,171,44,167,18],[1042,66,135,84,88,86,131,33,143,16]],[[1089,140,120,103,109,113,190,36,240,28],[1042,84,120,123,106,104,147,32,297,19]]],"pages":{"〜149":113,"150〜249":1764,"250〜349":1806,"350〜499":749,"500〜":240,"不明":360},"pub":{"〜1979":57,"1980〜1999":115,"2000〜2009":262,"2010〜2014":266,"2015〜2019":907,"2020〜2024":2641,"2025〜":751,"不明":33}};
+// Shared drawing primitives. No DOM or data dependencies.
+const C = [
+    "#2556a0",
+    "#007275",
+    "#ad4164",
+    "#815038",
+    "#694b94",
+    "#ad590d",
+    "#407442",
+    "#c23721",
+    "#46515d",
+    "#767572",
+    "#242921",
+  ],
+  ink = "#182824",
+  paper = "#faf8f0",
+  red = "#b5331c",
+  serif = 'Georgia,"Times New Roman","Noto Serif CJK JP",serif',
+  sans = 'Arial,"Hiragino Sans","Noto Sans CJK JP",sans';
+function tile(g, x, y, w, h, i, k, detail = false, title = "") {
+  g.save();
+  g.translate(x, y);
+  g.scale(w / 100, h / 144);
+  let color = C[i],
+    alt = [
+      "#f2c556",
+      "#fee0a0",
+      "#f9c4bb",
+      "#efd8aa",
+      "#dcbbf1",
+      "#ffe176",
+      "#cfe697",
+      "#ffbc79",
+      "#b8cbe4",
+      "#ddd",
+      "#ddd",
+    ][i];
+  let bg = k % 4 === 1 ? alt : color,
+    fg = bg === color ? alt : color;
+  function box(x, y, w, h, c) {
+    g.fillStyle = c;
+    g.fillRect(x, y, w, h);
+  }
+  function dot(x, y, r, c) {
+    g.fillStyle = c;
+    g.beginPath();
+    g.arc(x, y, r, 0, 7);
+    g.fill();
+  }
+  box(0, 0, 100, 144, bg);
+  box(0, 0, 5, 144, "#0002");
+  if (w > 7) {
+    g.save();
+    g.beginPath();
+    g.rect(9, 26, 91, 101);
+    g.clip();
+    switch (k % 7) {
+      case 0:
+        for (let a = 0; a < 7; a++) dot(55, 76, 46 - a * 6, a % 2 ? bg : fg);
+        break;
+      case 1:
+        for (let a = 0; a < 3; a++)
+          for (let b = 0; b < 3; b++)
+            dot(24 + 31 * a, 44 + 31 * b, 15, (a + b) % 3 ? fg : ink);
+        break;
+      case 2:
+        g.translate(50, 70);
+        g.rotate(-0.6);
+        for (let a = -6; a <= 6; a++) box(a * 13, -80, 8, 160, fg);
+        break;
+      case 3:
+        dot(55, 77, 45, fg);
+        box(55, 27, 45, 100, ink);
+        dot(55, 77, 23, paper);
+        break;
+      case 4:
+        for (let a = 0; a < 5; a++) box(10 + a * 18, 106 - a * 19, 18, 100, fg);
+        break;
+      case 5:
+        for (let a = 0; a < 4; a++) {
+          dot(47, 49 + a * 20, 28, fg);
+          dot(64, 49 + a * 20, 28, bg);
+        }
+        break;
+      default:
+        for (let a = 0; a < 6; a++) {
+          g.translate(54, 76);
+          g.rotate(Math.PI / 6);
+          box(-3, -48, 6, 96, fg);
+          g.translate(-54, -76);
+        }
+        dot(54, 76, 15, ink);
+    }
+    g.restore();
+  }
+  if (detail) {
+    let t = bg === color ? paper : ink;
+    g.fillStyle = t;
+    g.font = "bold 9px " + sans;
+    g.fillText("VOL.  " + String(i + 1).padStart(2, "0"), 11, 16);
+    box(73, 10, 18, 1, t);
+    box(73, 13, 18, 1, t);
+    box(73, 16, 18, 1, t);
+    g.font = "bold 8px " + sans;
+    g.fillText(
+      title ? Array.from(title).slice(0, 10).join("") : "READING  /  ARCHIVE",
+      10,
+      139,
+      84,
+    );
+  }
+  g.restore();
+}
+function wall(g, w, h) {
+  g.save();
+  g.beginPath();
+  g.rect(0, 0, w, h);
+  g.clip();
+  g.fillStyle = "#e5e1d5";
+  g.fillRect(0, 0, w, h);
+  g.translate(w / 2, h / 2);
+  g.rotate(-0.18);
+  let a = Math.max(w / 5.35, h / 5.6);
+  for (let r = -3; r < 3; r++)
+    for (let c = -4; c < 4; c++) {
+      let k = (r + 3) * 8 + c + 4,
+        x = (c + (r % 2 ? 0.4 : 0)) * a,
+        y = r * a * 1.43;
+      g.shadowColor = "#14201944";
+      g.shadowBlur = a * 0.065;
+      g.shadowOffsetY = a * 0.035;
+      g.fillStyle = paper;
+      g.fillRect(x, y, a * 0.92, a * 1.335);
+      g.shadowColor = "transparent";
+      tile(
+        g,
+        x,
+        y,
+        a * 0.92,
+        a * 1.335,
+        [1, 7, 0, 5, 4, 6, 2, 3, 8][(k * 5 + r + 9) % 9],
+        k,
+        true,
+      );
+    }
+  g.restore();
+}
+
+const $ = (s) => document.querySelector(s),
+  A = D.sets[0],
+  F = D.sets[1],
+  N = D.names,
+  P = D.private,
+  Y = Object.keys(F.years),
+  fmt = (n) => n.toLocaleString("en-US"),
+  pct = (n, d) => (d ? ((100 * n) / d).toFixed(1) + "%" : "—"),
+  sum = (a) => a.reduce((s, n) => s + n, 0),
+  pad = (i) => String(i).padStart(2, "0"),
+  esc = (s) =>
+    String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+const paths =
+    "home overview history knowledge evolution authors intellectual mosaic journey methodology".split(
+      " ",
+    ),
+  titles = [
+    "My Intellectual Journey",
+    "Reading Overview",
+    "Reading History",
+    "Knowledge Landscape",
+    "Interest Evolution",
+    "Authors & Publishers",
+    "Intellectual Landscape",
+    "Bookshelf Mosaic",
+    "Intellectual Journey",
+    "Methodology",
+  ],
+  jp = [
+    "展示の入口",
+    "読書記録の内訳",
+    "登録と読了のリズム",
+    "九つの分野と、その内側",
+    "読了構成の変化",
+    "著者・出版社と分野",
+    "レビューに現れる問い",
+    "一冊ずつ、色で並べる",
+    "数字から読み解く知的遍歴",
+    "分析方法と限界",
+  ];
+const partial =
+    "2017年は遡及記録1件。2018年は6月23日からの登録期間、2026年は12月12日までの部分年。",
+  est = "主分類は書誌規則とAIによる推定。保留・対象外も分母に含みます。",
+  lim =
+    "論点抽出の再現率は34.1%。検出数から関心の強さは判断できません。レビュー執筆日は不明です。";
+let page, s, resize;
+const entry = (i) =>
+  `<a class="entry" href="#${paths[i]}"><span class="num">${pad(i)}</span><div><strong>${titles[i]}</strong><small>${jp[i]}</small></div><span>↗</span></a>`;
+const list = paths.map((_, i) => entry(i)),
+  edition = P ? "LOCAL  /  非公開" : "v1.0";
+$("#edition").textContent = edition;
+$("#nav").innerHTML = list.join("");
+function menu(open) {
+  $("#nav").hidden = !open;
+  $("#menu").setAttribute("aria-expanded", open);
+}
+$("#menu").onclick = () => menu($("#nav").hidden);
+document.onkeydown = (e) => {
+  if (e.key === "Escape") {
+    menu(false);
+    $("#tip").hidden = true;
+    $("#menu").focus();
+  }
+};
+const note = (t) => `<p class="note">${t}</p>`,
+  focus = (t) => `<div class="focus">${t}</div>`,
+  part = (title, html) => `<section><h2>${title}</h2>${html}</section>`,
+  pair = (a, b) => `<div class="pair"><div>${a}</div><div>${b}</div></div>`;
+const btn = (k, v, t, other = "") =>
+  `<button data-key="${k}" data-val="${v}" ${other} aria-pressed="${s[k] === v}">${t}</button>`;
+const options = (k, label, items) =>
+  `<label>${label} <select id="${k}" data-select="${k}">${items.map(([v, t]) => `<option value="${v}" ${v == s[k] ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+const yearSelect = () =>
+  options("year", s.mode ? "読了年" : "登録年", [
+    ["", "全期間"],
+    ...Y.slice(s.mode ? 0 : 1).map((y) => [y, y]),
+  ]);
+const toggle = () => btn("mode", 0, "登録") + btn("mode", 1, "読了"),
+  tools = (t) =>
+    `<div class="tools">${t}<button class="reset" data-key="reset">リセット</button></div>`;
+const field = (len = 11) =>
+  options("field", "分野", [
+    [-1, "全分野"],
+    ...N.slice(0, len).map((n, i) => [i, n]),
+  ]);
+const key = (counts, len = 11) =>
+  '<div class="key">' +
+  N.slice(0, len)
+    .map((n, i) =>
+      btn(
+        "field",
+        i,
+        `<i style="--c:${C[i]}"></i>${pad(i + 1)} ${n}　${counts[i]}`,
+      ),
+    )
+    .join("") +
+  "</div>";
+function bars(labels, values, den, col = red) {
+  return labels
+    .map(
+      (l, i) =>
+        `<div class="row"><span>${esc(l)}</span><div class="bar"><i style="width:${(100 * values[i]) / Math.max(1, ...values)}%;background:${Array.isArray(col) ? col[i] : col}"></i></div><b>${fmt(values[i])} ${den ? " · " + pct(values[i], den) : ""}</b></div>`,
+    )
+    .join("");
+}
+const hist = (label, obj, den) =>
+  "<h3>" + label + "</h3>" + bars(Object.keys(obj), Object.values(obj), den);
+const stats = () =>
+  `<div class="stats">${[
+    [A.n, "登録"],
+    [F.n, "読了"],
+    [A.r, "レビュー"],
+  ]
+    .map(
+      ([v, l], i) =>
+        `<div><div class="big">${fmt(v)}</div><span class="num">0${i + 1}　</span>${l} 件</div>`,
+    )
+    .join("")}</div>`;
+function canvas(el, w, h) {
+  const d = Math.min(devicePixelRatio, 2);
+  el.width = w * d;
+  el.height = h * d;
+  let g = el.getContext("2d");
+  g.scale(d, d);
+  return g;
+}
+function home() {
+  resize = () => {
+    let e = $("#wall"),
+      w = e.clientWidth,
+      h = e.clientHeight;
+    wall(canvas(e, w, h), w, h);
+  };
+  return (
+    `<div class="hero"><div><div class="meta">A reading archive　 /　2017 — 2026</div><h1>My Intellectual<br><em>Journey</em></h1><div class="subtitle">A Life Through Books</div><p>一冊ずつの記録を重ねると、何が見えてくるか。<br>読んだ本と、そこに残した問いをたどる。</p><a class="cta" href="#journey">知的遍歴を読む　→</a>　<a href="#mosaic">本棚を開く ↗</a></div><canvas id="wall" aria-label="9分野の装丁パターンによるイメージ。冊数とは無関係"></canvas></div>` +
+    stats() +
+    note(
+      "ブクログ ｜ 2026年12月12日取得。登録のうち読了は" +
+        pct(F.n, A.n) +
+        "。レビューには読了以外の2件を含みます。" +
+        partial,
+    ) +
+    `<section class="film" aria-labelledby="main-film-title">
+       <div><div class="meta">Motion Graphics　/　01:15　無音</div>
+         <h2 id="main-film-title">My Intellectual Journey<br><em>Beyond the Books</em></h2>
+         <p>読書の記録と、レビューに現れた問いをたどる75秒の映像。</p>
+         <small><a href="#methodology">Methodology　分析方法と限界を読む →</a></small>
+       </div>
+       <div class="screen"><video controls playsinline preload="none" poster="beyond-poster.jpg" aria-labelledby="main-film-title" src="beyond-the-books.mp4">動画の再生にはH.264対応のブラウザが必要です。</video>
+         <button type="button" class="expand">全画面で見る</button>
+       </div>
+     </section>
+     <details class="film-original"><summary>オリジナル動画 · A Life Through Books（60秒）</summary>
+     <section class="film" aria-labelledby="film-title">
+       <div>
+         <div class="meta">Motion Graphics　/　01:00　無音</div>
+         <h2 id="film-title">My Intellectual Journey<br><em>A Life Through Books</em></h2>
+         <p>読了記録${fmt(F.n)}件を年別から分野別に並べ替え、最後に全登録${fmt(A.n)}件を映します。</p>
+         <small>分野は書誌規則とAIによる推定です。<br><a href="#methodology">Methodology　分析方法と限界を読む →</a></small>
+       </div>
+       <div class="screen"><video controls playsinline preload="none" poster="thumbnail.png" aria-labelledby="film-title" src="My_Intellectual_Journey.mp4">動画の再生にはH.264対応のブラウザが必要です。</video>
+         <button type="button" class="expand">全画面で見る</button>
+       </div>
+     </section>
+     </details>
+     <section aria-labelledby="plate-title"><h2 id="plate-title">インフォグラフィックス</h2>
+     <p>集計から図版を生成し、PNG（2160 × 2700）で保存できます。</p>
+     <ul class="plate-list">
+       <li><button type="button" data-plate="0">Reading History · PNGを保存</button></li>
+       <li><button type="button" data-plate="1">Knowledge Landscape · PNGを保存</button></li>
+       <li><button type="button" data-plate="2">Interest Evolution · PNGを保存</button></li>
+       <li><button type="button" data-plate="3">Bookshelf Mosaic · PNGを保存</button></li>
+       <li><button type="button" data-plate="4">Intellectual Journey · PNGを保存</button></li>
+     </ul></section><h2>Exhibition Index</h2><div class="contents">${list.slice(1).join("")}</div>`
+  );
+}
+function overview() {
+  let r = D.ratings;
+  return (
+    stats() +
+    focus(
+      `全登録のレビュー率　${fmt(A.r)} / ${fmt(A.n)} = ${pct(A.r, A.n)}　｜　読了のレビュー率　${fmt(F.r)} / ${fmt(F.n)} = ${pct(F.r, F.n)}`,
+    ) +
+    note(
+      "以下は全登録5,032件が分母。棒の長さは各図の最大値を基準にしています。状態未設定の読書状況は不明です。",
+    ) +
+    pair(
+      hist("読書状態", D.status, A.n),
+      hist(
+        "評価",
+        {
+          "★ 5": r[5],
+          "★ 4": r[4],
+          "★ 3": r[3],
+          "★ 2": r[2],
+          "★ 1": r[1],
+          "未評価（0）": r[""],
+        },
+        A.n,
+      ),
+    ) +
+    pair(hist("出版年", D.pub, A.n), hist("ページ数", D.pages, A.n))
+  );
+}
+function columns(labels, series, percent = false) {
+  let totals = series.map(sum),
+    max = Math.max(...totals, 1);
+  return (
+    '<div class="chart">' +
+    series
+      .map(
+        (a, j) =>
+          `<div class="col"><b>${totals[j]}</b>${a.map((n, i) => (n ? `<button style="height:${(n / (percent ? totals[j] : max)) * 91}%;background:${a.length === 1 ? red : C[i] || "#deded6"}" data-key="inspect" data-val="${j}" aria-label="${labels[j]} ${a.length > 1 ? N[i] || "その他" : ""} ${n}件 ${a.length > 1 ? pct(n, totals[j]) : ""}"></button>` : "")).join("")}<span>${labels[j]}</span></div>`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function heat(data) {
+  let max = Math.max(...Y.flatMap((y) => data.years[y].months)),
+    t =
+      '<div class="heat"><span>月</span>' +
+      Array.from({ length: 12 }, (_, i) => "<span>" + (i + 1) + "</span>").join(
+        "",
+      );
+  for (let y of Y)
+    t +=
+      "<b>" +
+      y +
+      "</b>" +
+      data.years[y].months
+        .map((n, i) => {
+          let k = y + "-" + pad(i + 1),
+            off = k < "2018-06" && !(s.mode && n);
+          return off
+            ? "<span>–</span>"
+            : `<button data-key="month" data-val="${k}" style="background:rgba(0,83,77,${n / max > 0.65 ? 0.79 + (0.21 * n) / max : 0.04 + (0.85 * n) / max});color:${n / max > 0.65 ? "white" : "black"}" aria-label="${k}　${n}件">${n}</button>`;
+        })
+        .join("");
+  return t + "</div>";
+}
+function historyPage() {
+  let d = D.sets[s.mode],
+    cum = 0,
+    m = s.month || "2026-12",
+    v = d.years[m.slice(0, 4)].months[+m.slice(5) - 1];
+  let daily = "";
+  if (P) {
+    let days = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate(),
+      a = Array(days).fill(0);
+    P.books.forEach((x) => {
+      let k = x[3 + s.mode];
+      if (k.startsWith(m)) a[+k.slice(8) - 1]++;
+    });
+    daily =
+      '<div class="key">' +
+      a
+        .map(
+          (n, i) =>
+            `<span style="padding:6px;background:${n ? "#c9dfd6" : "#eeeae0"}">${i + 1}日 <b>${n}</b></span>`,
+        )
+        .join("") +
+      "</div>";
+  }
+  let total = 0,
+    points = Y.map((year, j) => [
+      30 + j * 72,
+      185 - (165 * (total += F.years[year].n)) / F.n,
+      total,
+      year,
+    ]);
+  let curve =
+    '<h3>累積読了　／　年末時点・最終年は取得時点</h3><svg viewBox="0 0 710 222" role="img" aria-label="累積読了。数値は下表"><path fill="none" stroke="' +
+    red +
+    '" stroke-width="3" d="M' +
+    points.map((a) => a.slice(0, 2).join(",")).join(" L") +
+    '"/>' +
+    points
+      .map(
+        ([x, y, n, k]) =>
+          '<circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="5" fill="' +
+          ink +
+          '"/><text x="' +
+          x +
+          '" y="' +
+          (y - 9) +
+          '" text-anchor="middle">' +
+          n +
+          '</text><text x="' +
+          x +
+          '" y="215" text-anchor="middle">' +
+          k +
+          "</text>",
+      )
+      .join("") +
+    "</svg>";
+  return (
+    tools(toggle()) +
+    note(partial + " 登録は登録日、読了は読了状態の読了日で集計。") +
+    "<h3>" +
+    ["登録", "読了"][s.mode] +
+    "　" +
+    fmt(d.n) +
+    "件 ｜ 年別・月別</h3>" +
+    columns(
+      Y,
+      Y.map((y) => [d.years[y].n]),
+    ) +
+    heat(d) +
+    note(
+      "濃いほど多い月。– は登録開始前の観測窓外。月を選ぶと内訳を表示します。",
+    ) +
+    focus(
+      m + "　" + v + "件 / 年間" + d.years[m.slice(0, 4)].n + "件" + daily,
+    ) +
+    part(
+      "読了とレビュー",
+      curve +
+        "<table><tr><th>読了年</th><th>登録</th><th>読了</th><th>累積読了</th><th>レビュー有 / 読了</th></tr>" +
+        Y.map((y) => {
+          let x = F.years[y];
+          return `<tr><td>${y}</td><td>${A.years[y].n}</td><td>${x.n}</td><td>${(cum += x.n)}</td><td>${x.r} / ${x.n} · ${pct(x.r, x.n)}</td></tr>`;
+        }).join("") +
+        "</table>" +
+        note(
+          "登録列は登録年。レビューは読了年ごとの記入有無で、執筆年は不明。",
+        ),
+    )
+  );
+}
+// Recursively split along the longer side at a balanced weight boundary.
+function rects(a, x, y, w, h) {
+  if (a.length === 1) return [[a[0], x, y, w, h]];
+  let total = sum(a.map((z) => z.n)),
+    n = a[0].n,
+    i = 1;
+  while (
+    i < a.length - 1 &&
+    Math.abs(total / 2 - n - a[i].n) < Math.abs(total / 2 - n)
+  )
+    n += a[i++].n;
+  let q = n / total;
+  return w > h
+    ? [
+        ...rects(a.slice(0, i), x, y, w * q, h),
+        ...rects(a.slice(i), x + w * q, y, w * (1 - q), h),
+      ]
+    : [
+        ...rects(a.slice(0, i), x, y, w, h * q),
+        ...rects(a.slice(i), x, y + h * q, w, h * (1 - q)),
+      ];
+}
+function knowledge() {
+  let d = D.sets[s.mode],
+    i = s.field,
+    items = d.f
+      .slice(0, 9)
+      .map((n, i) => ({ n, i }))
+      .sort((a, b) => b.n - a.n);
+  resize = () => {
+    let el = $(".map"),
+      w = el.clientWidth,
+      h = el.clientHeight;
+    el.innerHTML = rects(items, 0, 0, w, h)
+      .map(([a, x, y, b, c]) =>
+        btn(
+          "field",
+          a.i,
+          `${b > 105 && c > 78 ? N[a.i] : pad(a.i + 1)}<b>${a.n}</b>`,
+          `style="left:${x}px;top:${y}px;width:${b}px;height:${c}px;background:${C[a.i]};box-shadow:${i === a.i ? "inset 0 0 0 5px #182824" : "none"}" aria-label="${N[a.i]} ${a.n}件 / ${pct(a.n, d.n)}"`,
+        ),
+      )
+      .join("");
+  };
+  return (
+    tools(toggle() + field(9)) +
+    note(est) +
+    focus(
+      `${fmt(d.n)}件のうち分類済み ${fmt(sum(d.f.slice(0, 9)))}　／　保留 ${d.f[9]}　／　対象外 ${d.f[10]}`,
+    ) +
+    '<div class="map"></div>' +
+    note(
+      "面積は分類済みの冊数に比例。位置や隣接は意味の近さを表しません。分野を選ぶと下位分類を表示します。",
+    ) +
+    key(d.f, 9) +
+    (i < 0
+      ? hist(
+          "全体に占める割合",
+          Object.fromEntries(N.map((n, i) => [n, d.f[i]])),
+          d.n,
+        )
+      : focus(
+          N[i] +
+            "　" +
+            d.f[i] +
+            " / " +
+            d.n +
+            "件 · " +
+            pct(d.f[i], d.n) +
+            hist("分野内の内訳", d.sub[i], d.f[i]) +
+            `<a href="#mosaic/${s.mode}/${i}">この分野の本棚へ →</a>`,
+        ))
+  );
+}
+
+function delta(i, m) {
+  let [a, b] = D.periods[m],
+    v = 100 * (b[i + 1] / b[0] - a[i + 1] / a[0]);
+  return (v > 0 ? "+" : "") + v.toFixed(2);
+}
+function evolution() {
+  let i = s.field,
+    y = Y[s.inspect],
+    d = F.years[y];
+  return (
+    tools(btn("ratio", 0, "冊数") + btn("ratio", 1, "構成比") + field()) +
+    note(est + partial) +
+    "<h3>年別読了　2,453件</h3>" +
+    columns(
+      Y,
+      Y.map((k) =>
+        F.years[k].f
+          .map((n, j) => (i < 0 || j === i ? n : 0))
+          .concat(i < 0 ? [] : [F.years[k].n - F.years[k].f[i]]),
+      ),
+      s.ratio,
+    ) +
+    note(
+      "上の数字は年ごとの読了総数。積み上げは下から凡例の逆順。棒を選ぶと年別内訳を表示。分野選択時の灰色はその他。",
+    ) +
+    key(F.f) +
+    options(
+      "inspect",
+      "内訳",
+      Y.map((v, k) => [k, v]),
+    ) +
+    focus(
+      y +
+        "年　" +
+        d.n +
+        "件" +
+        (i < 0
+          ? bars(N, d.f, d.n, C)
+          : " ｜ " + N[i] + "　" + d.f[i] + "件 · " + pct(d.f[i], d.n)),
+    ) +
+    part(
+      "分類を変えても残る傾向",
+      note(
+        "2019–22年（1,089件）から2023–25年（1,042件）への読了構成比の差。単位はポイント。期間の長さが異なるため年率とは区別します。",
+      ) +
+        "<table><tr><th>分野</th><th>旧辞書</th><th>書誌規則</th><th>規則＋AI</th></tr>" +
+        N.slice(0, 9)
+          .map(
+            (n, j) =>
+              "<tr><td>" +
+              n +
+              "</td>" +
+              [0, 1, 2].map((m) => "<td>" + delta(j, m) + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</table><p>数理・データと経済・経営は3方式とも低下し、心・言語・学びは上昇。文学・芸術・表現の増減は方式に依存します。</p>",
+    )
+  );
+}
+function authors() {
+  let g = D.groups[s.kind],
+    label = ["著者", "出版社"][s.kind],
+    a = P
+      ? P.groups[s.kind]
+          .filter((x) => s.field < 0 || x[3][s.field])
+          .sort((x, y) => (s.order ? y[2] - x[2] : 0) || y[1] - x[1])
+      : [],
+    names = P
+      ? a.slice(0, 8).map((x) => x[0])
+      : ["1冊", "2冊", "3冊", "4冊", "5冊以上"],
+    rows = P ? a.slice(0, 8).map((x) => x[3]) : g.matrix;
+  let div =
+    `<h3>${label} × 主分野</h3>` +
+    note(
+      "線は左右の組に該当する読了件数。太さは件数の平方根に比例。交流・影響・引用を示しません。主分類の保留・対象外と名称欠損を除きます。",
+    ) +
+    '<svg viewBox="0 0 410 340" role="img" aria-label="読了件数の二部グラフ。下の表に数値を併記">';
+  rows.forEach((r, i) =>
+    r.forEach((v, j) => {
+      if (v)
+        div += `<path d="M112 ${20 + i * 37} C200 ${20 + i * 37} 200 ${20 + j * 37} 280 ${20 + j * 37}" stroke="${C[j]}" stroke-opacity=".59" stroke-width="${Math.sqrt(v) * 0.98}" fill="none"><title>${esc(names[i])} × ${N[j]}　${v}件</title></path>`;
+    }),
+  );
+  div +=
+    names
+      .map(
+        (n, i) =>
+          `<text x="104" y="${25 + i * 37}" font-size="14" text-anchor="end">${esc(n.slice(0, 7))}</text>`,
+      )
+      .join("") +
+    N.slice(0, 9)
+      .map(
+        (n, i) => `<text x="288" y="${25 + i * 37}" font-size="14">${n}</text>`,
+      )
+      .join("") +
+    "</svg>" +
+    names
+      .map(
+        (n, i) =>
+          `<details><summary>${esc(n)}　分類済 ${sum(rows[i])}件</summary>${bars(N.slice(0, 9), rows[i], sum(rows[i]), C)}</details>`,
+      )
+      .join("");
+  return (
+    tools(
+      btn("kind", 0, "著者") +
+        btn("kind", 1, "出版社") +
+        (P
+          ? btn("order", 0, "読了数順") +
+            btn("order", 1, "読了年数順") +
+            field(9)
+          : ""),
+    ) +
+    note(
+      `全読了2,453件のうち${label}欠損 ${g.missing}件。表記単位で集計し、異表記や同名を識別していません。${partial}`,
+    ) +
+    pair(
+      hist(
+        label + "別の読了数分布",
+        Object.fromEntries(
+          Object.entries(g.freq).map(([k, v]) => [
+            k + "冊" + (k == 5 ? "以上" : ""),
+            v,
+          ]),
+        ),
+        g.n,
+      ) +
+        hist(
+          "読了した年の数",
+          Object.fromEntries(
+            Object.entries(g.span).map(([k, v]) => [k + "年分", v]),
+          ),
+          g.n,
+        ) +
+        note("分母は" + fmt(g.n) + "表記。年は連続を問いません。"),
+      note(
+        P
+          ? "選択分野の読了がある表記のうち、全分野合計で並べた先頭8件。"
+          : "読了冊数の階級別に集約。",
+      ) + div,
+    ) +
+    (P
+      ? part(
+          "本棚をたどる",
+          note(
+            "条件に合う" +
+              a.length +
+              "表記のうち先頭30件。件数と年数は全分野合計。",
+          ) +
+            a
+              .slice(0, 30)
+              .map(
+                (x) =>
+                  `<a class="entry" href="#mosaic/1/-1/${s.kind}/${encodeURIComponent(x[0])}">${esc(x[0])}<span>${x[1]}件 · ${x[2]}年分 ↗</span></a>`,
+              )
+              .join(""),
+        )
+      : "")
+  );
+}
+function intellectual() {
+  let [n, v, a, b] = D.reviews[s.field + 1];
+  return (
+    tools(
+      options("field", "書籍の主分野", [
+        [-1, "全分野"],
+        ...N.slice(0, 9)
+          .concat("保留・対象外")
+          .map((n, i) => [i, n]),
+      ]),
+    ) +
+    focus("探索的分析 ｜ " + lim) +
+    `<h3>論点候補あり　${v} / ${fmt(n)}レビュー</h3>` +
+    note(
+      "全1,263件から選択。主分野は推定で、各論点・発話は重複あり。棒は図内の最大値基準。",
+    ) +
+    pair(
+      hist(
+        "どんな問いがあるか",
+        Object.fromEntries(D.issues.map((t, i) => [t, a[i]])),
+        n,
+      ),
+      bars("紹介 要約 発見 疑問 評価 比較 応用 内省".split(" "), b, n, ink),
+    ).replace(
+      '<div><div class="row">',
+      '<div><h3>発話の型</h3><div class="row">',
+    ) +
+    part(
+      "別の分野の読み方を借りる",
+      '<p>数理を歴史の読解に、経営の考え方を美術鑑賞に使うことがあるのかもしれません。これはStep 1Cの精読から立てた仮説です。比較表現だけでは、実際の応用は確認できません。</p><a href="#history">読了年別のレビュー記入率を見る →</a>',
+    )
+  );
+}
+function mosaic() {
+  let d = D.sets[s.mode],
+    y = s.year ? d.years[s.year] : d,
+    i = s.field;
+  let arr = P
+    ? P.books.filter(
+        (x) =>
+          x[3 + s.mode] &&
+          (!s.year || x[3 + s.mode].startsWith(s.year)) &&
+          (i < 0 || x[5] === i) &&
+          (!s.query ||
+            (s.exact
+              ? x[1 + s.kind] === s.query
+              : x[1 + s.kind].includes(s.query))),
+      )
+    : y.f.flatMap((n, j) =>
+        i < 0 || i === j
+          ? Array.from({ length: n }, () => ["", "", "", "", "", j])
+          : [],
+      );
+  if (P)
+    arr.sort((a, b) =>
+      s.sort === 0
+        ? a[5] - b[5]
+        : s.sort === 1
+          ? b[3 + s.mode].localeCompare(a[3 + s.mode])
+          : a[1].localeCompare(b[1], "ja"),
+    );
+  let k = Math.min(s.index, Math.max(0, arr.length - 1)),
+    cols,
+    w,
+    h,
+    start;
+  function show(j) {
+    if (!arr.length) return;
+    k = s.index = Math.min(arr.length - 1, Math.max(0, j));
+    let x = arr[k];
+    const info = $("#info");
+    const fieldRow = (label, value) =>
+      `<span><small>${label}</small>${esc(value || "記録なし")}</span>`;
+    info.style.borderColor = C[x[5]];
+    info.innerHTML = `<div>${fmt(k+1)} / ${fmt(arr.length)}　選択中</div>` +
+      (P ? fieldRow("書名", x[0]) + '<div class="shelfFacts">' +
+        fieldRow("著者", x[1]) + fieldRow("出版社", x[2]) +
+        fieldRow("親分野", N[x[5]]) + fieldRow("下位分類", subfield(x)) +
+        fieldRow("登録日", x[3]) + fieldRow("読了日", x[4]) + "</div>"
+        : `<strong>${N[x[5]]}　${fmt(y.f[x[5]])}件</strong>　選択期間の集計から生成したタイルです。`);
+    info.scrollTop = 0;
+    mark($("#selectedTile"), k);
+  }
+  function subfield(x) {
+    return x[5] >= 9 ? "該当なし" : x[6] === N[x[5]] ? "未分類" : x[6];
+  }
+  function mark(el, j) {
+    Object.assign(el.style, {
+      left: ((j-start) % cols) * w + "px",
+      top: Math.floor((j-start) / cols) * h + "px",
+      width: w * .93 + "px", height: h * .94 + "px",
+    });
+    el.hidden = false;
+  }
+  resize = () => {
+    let el = $("#shelf"),
+      W = el.clientWidth;
+    cols = Math.max(1, Math.floor(W / [12, 33, 95][s.zoom]));
+    w = W / cols;
+    h = w * 1.44;
+    let cap = cols * Math.floor(3900 / h);
+    start = Math.floor(k / cap) * cap;
+    let a = arr.slice(start, start + cap),
+      H = Math.max(1, Math.ceil(a.length / cols) * h);
+    let g = canvas(el, W, H);
+    a.forEach((x, j) => {
+      g.fillStyle = C[x[5]];
+      g.fillRect((j % cols) * w, Math.floor(j / cols) * h, w * .93, h * .94);
+    });
+    const tip = $("#tip"), hover = $("#hoverTile");
+    function clearHover() {
+      tip.hidden = hover.hidden = true;
+    }
+    clearHover();
+    $("#range").textContent = arr.length
+      ? fmt(start + 1) + "–" + fmt(start + a.length) + " / " + fmt(arr.length)
+      : "該当なし";
+    $("#back").disabled = start === 0;
+    $("#more").disabled = start + cap >= arr.length;
+    $("#back").onclick = () => {
+      show(start - cap);
+      resize();
+    };
+    $("#more").onclick = () => {
+      show(start + cap);
+      resize();
+    };
+    function hit(e) {
+      const r = el.getBoundingClientRect();
+      const col = Math.floor((e.clientX - r.left) * cols / r.width);
+      const row = Math.floor((e.clientY - r.top) * H / r.height / h);
+      const n = row * cols + col;
+      return col >= 0 && col < cols && n >= 0 && n < a.length ? start + n : -1;
+    }
+    el.onpointermove = (e) => {
+      e.stopPropagation();
+      const j = hit(e);
+      if (j < 0 || e.pointerType === "touch") return clearHover();
+      const x = arr[j];
+      mark(hover, j);
+      hover.hidden = j === k;
+      tip.textContent = P ? x[0] + "　" + N[x[5]] + " ／ " + subfield(x)
+        : N[x[5]] + "　" + fmt(y.f[x[5]]) + "件";
+      tip.hidden = false;
+      tip.style.left = Math.max(4, Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 16)) + "px";
+      tip.style.top = Math.max(4, e.clientY + tip.offsetHeight + 24 < innerHeight
+        ? e.clientY + 16 : e.clientY - tip.offsetHeight - 16) + "px";
+    };
+    el.onpointerleave = el.onpointercancel = clearHover;
+    el.onclick = (e) => {
+      clearHover();
+      const j = hit(e);
+      if (j >= 0) show(j);
+    };
+    el.onkeydown = (e) => {
+      let v = {
+        ArrowRight: 1,
+        ArrowLeft: -1,
+        ArrowUp: -cols,
+        ArrowDown: cols,
+        Home: -k,
+        End: arr.length,
+      }[e.key];
+      if (v) {
+        e.preventDefault();
+        clearHover();
+        show(k + v);
+        if (k < start || k >= start + cap) resize();
+        if (arr.length) {
+          const r = $("#selectedTile").getBoundingClientRect();
+          const top = $("#info").getBoundingClientRect().bottom + 12;
+          if (r.top < top) scrollBy(0, r.top - top);
+          else if (r.bottom > innerHeight) scrollBy(0, r.bottom - innerHeight + 12);
+        }
+      }
+    };
+    show(k);
+  };
+  return (
+    tools(
+      toggle() +
+        yearSelect() +
+        field() +
+        (P
+          ? options("sort", "順序", [
+              [0, "分野"],
+              [1, "日付の新しい順"],
+              [2, "著者"],
+            ]) +
+            options("kind", "検索", [
+              [0, "著者"],
+              [1, "出版社"],
+            ]) +
+            `<input id="query" aria-label="名称の一部" placeholder="名称の一部" value="${esc(s.query)}"><button data-key="find">絞り込む</button>`
+          : "") +
+        options("zoom", "倍率", [
+          [0, "小"],
+          [1, "中"],
+          [2, "大"],
+        ]),
+    ) +
+    focus(
+      `${s.year || "全期間"} · ${s.mode ? "読了" : "登録"}　${fmt(arr.length)} / ${fmt(y.n)}件（${pct(arr.length, y.n)}）`,
+    ) +
+    note("1枚＝1件。色は親分野・保留・対象外を表します。" +
+      (P ? "カーソルを合わせて分類を確認し、クリック・タップで詳細を固定できます。"
+         : "集計による表示のため、個別の書誌情報はありません。") + est) +
+    `<div class="shelfLegend"><b>色の凡例</b>　選択期間の件数（絞り込み前） · 分野を選択して絞り込み、再選択で解除
+      <div class="key">${N.map((name, j) => btn("field", j,
+        `<i style="--c:${C[j]}"></i>${name}<b>${fmt(y.f[j])}件</b>`)).join("")}</div></div>
+    <div class="line"><button id="back">← 前</button><span id="range"></span><button id="more">次 →</button></div>
+    <div class="detail" id="info" aria-live="polite">該当なし</div>
+    <div class="shelfGrid"><canvas id="shelf" tabindex="0" aria-label="本棚。矢印キーで一件ずつ確認" aria-describedby="info"></canvas>
+      <i id="selectedTile" hidden></i><i id="hoverTile" hidden></i></div>` + note(partial)
+  );
+}
+
+function journey() {
+  let scenes = [
+    [
+      "観測事実",
+      "2,453",
+      "登録と読了の間",
+      "登録5,032件のうち、読了状態は48.7%。状態未設定の2,433件には、読んだかどうかを決められる材料がありません。",
+      "overview",
+    ],
+    [
+      "分類による推定",
+      "9",
+      "九つの分野に広がる",
+      "読了の主分類が付いた2,429件は9分野すべてに分布。文学・芸術・表現の644件には、物語476件と批評61件、芸術・デザイン等107件が含まれます。",
+      "knowledge",
+    ],
+    [
+      "統計的傾向",
+      "−4.79 pt",
+      "同じ向きの変化を探す",
+      "2019–22年と2023–25年の読了で、数理・データは140 / 1,089件から84 / 1,042件へ。構成比の低下は3方式に共通です。文学・芸術・表現の増減は方式次第です。",
+      "evolution",
+    ],
+    [
+      "解釈",
+      "120 × 2",
+      "同じ冊数、違う期間",
+      "情報・技術は両期とも120件。4年と3年という期間差を考えると、継続して手に取った分野とは読めても、冊数だけで関心の強弱は決まりません。",
+      "history",
+    ],
+    [
+      "分類による推定",
+      "496",
+      "一冊に二つの分野が重なる",
+      "読了2,453件のうち親分野をまたぐラベルが付いた件数。副分類の再現率は47.9%で、取りこぼしがあります。ラベルの共起は知識を応用した証拠にはなりません。",
+      "methodology",
+    ],
+    [
+      "仮説",
+      "526",
+      "本の主題を越えて読むか",
+      "1,263レビューのうち論点候補が見つかった件数。ある分野の方法を別の分野の読解に持ち込むのか。確かめるには文脈を読み直す必要があります。" +
+        lim,
+      "intellectual",
+    ],
+  ];
+  return (
+    note(partial + est) +
+    scenes
+      .map(
+        ([k, v, t, p, l], i) =>
+          `<section class="story"><div><div class="meta">0${i + 1}　/　${k}</div><div class="big">${v}</div></div><div><h2>${t}</h2><p>${p}</p><a href="#${l}">${titles[paths.indexOf(l)]} ↗</a></div></section>`,
+      )
+      .join("")
+  );
+}
+function method() {
+  return (
+    focus("Step 1C　PARTIAL PASS ｜ 人手による正解確認は未実施です。") +
+    pair(
+      "<h3>記録と時間</h3><p>2026年12月12日取得のブクログ公式CSV。登録行を単位にし、同じ作品の別版もまとめません。読了は状態で判定し、日付のある積読1件は除外。レビューは本文がある行です。" +
+        partial +
+        "</p><h3>主題の付け方</h3><p>Step 1Bは書名辞書、1Cは書名・叢書・媒体・著者・版元などの規則と個別AI判定（2,473件）を併用。主分類の内訳は排他的です。副分類は重複します。</p>",
+      "<h3>評価の読み方</h3><p>方式選択とは別の240件から、同系統のAI判定者2者が下位まで合意した219件を参照。判定不一致12件、保留等9件を除外。親一致193 / 219、下位184 / 219。親の95%区間83.2〜91.8%、目標90%未達。</p><table><tr><th>指標</th><th>1B</th><th>1C</th></tr>" +
+        [
+          ["付与率（全登録）", "48.9", "98.7"],
+          ["親一致", "41.1", "88.1"],
+          ["下位一致", "39.3", "84.0"],
+          ["親 Macro F1", "54.5", "89.1"],
+          ["副分類 Recall（94ラベル）", "11.7", "47.9"],
+        ]
+          .map(
+            ([k, a, b]) => `<tr><td>${k}</td><td>${a}%</td><td>${b}%</td></tr>`,
+          )
+          .join("") +
+        "</table>",
+    ) +
+    part(
+      "9分野・26下位分類",
+      note("登録5,032件中4,968件に分類付与。保留63件、対象外1件。") +
+        A.sub
+          .map(
+            (x, i) =>
+              `<p><b>${pad(i + 1)}　${N[i]}</b>　${Object.keys(x).join(" ／ ")}</p>`,
+          )
+          .join(""),
+    ) +
+    part(
+      "解釈と公開の境界",
+      "<p>発話8種と論点6種は文脈規則で検出。発話の試験60件でmicro F1 74.9%。別の60件で論点の適合率78.9%。" +
+        lim +
+        "</p><p>Semantic Mapは高次元での近傍一致45.7%が目安65%に届かず不採用。面積図は件数を表し、分野間の移動や因果を示しません。</p><p>書影を使わず図形を描画。書名・著者名・出版社名・日別情報はローカル限定。外部送信なし。この展示には公開範囲を確認した集計と図版を使用しています。</p>",
+    )
+  );
+}
+function render() {
+  let y = scrollY;
+  resize = null;
+  $("#tip").hidden = true;
+  $("#content").innerHTML =
+    (page
+      ? `<div class="intro"><div class="meta">Exhibition　/　${pad(page)}　—　${jp[page]}</div><h1>${titles[page]}</h1></div>`
+      : "") +
+    [
+      home,
+      overview,
+      historyPage,
+      knowledge,
+      evolution,
+      authors,
+      intellectual,
+      mosaic,
+      journey,
+      method,
+    ][page]();
+  $("footer").innerHTML =
+    `<a href="#home">↑ Home</a><small>${edition}　·　Fun is All You Need.</small><a href="#${paths[(page + 1) % 10]}">${titles[(page + 1) % 10]} →</a>`;
+  resize?.();
+  scrollTo(0, y);
+}
+function route() {
+  let [k, m, f, t, q] = location.hash.slice(1).split("/");
+  page = Math.max(0, paths.indexOf(k));
+  menu(false);
+  s = {
+    mode: m === "0" ? 0 : 1,
+    field: page === 7 && +f >= 0 && +f <= 10 ? +f : -1,
+    year: "",
+    month: "",
+    inspect: 8,
+    ratio: 0,
+    order: 0,
+    kind: t === "1" ? 1 : 0,
+    query: "",
+    zoom: 0,
+    index: 0,
+    sort: 0,
+  };
+  if (P && page === 7 && q)
+    try {
+      s.query = decodeURIComponent(q);
+      s.exact = true;
+    } catch {}
+  document.title = titles[page] + " · Personal Reading Analytics v1.0";
+  render();
+  $("#content").focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+function update(el, k, v) {
+  if (k === "reset") {
+    if (location.hash.includes("/")) location.hash = paths[page];
+    else route();
+    return;
+  }
+  if (k === "find") {
+    s.query = $("#query").value.trim();
+    s.exact = false;
+  } else if (k === "inspect" && page === 2)
+    s.month =
+      Y[v] +
+      "-" +
+      pad(
+        Math.max(
+          0,
+          D.sets[s.mode].years[Y[v]].months.findIndex((n) => n > 0),
+        ) + 1,
+      );
+  else s[k] = k === "field" && el.tagName === "BUTTON" && s[k] === v ? -1 : v;
+  if (k === "mode") {
+    s.year = "";
+    s.month = "";
+  }
+  if (k === "kind") {
+    s.query = "";
+    s.exact = false;
+  }
+
+  if (k !== "zoom") s.index = 0;
+  let selector = el.id
+    ? "#" + el.id
+    : 'button[data-key="' + k + '"][data-val="' + el.dataset.val + '"]';
+  render();
+  $(selector)?.focus({ preventScroll: true });
+  if (
+    k === "month" ||
+    (k === "field" && page === 3 && s.field >= 0) ||
+    k === "inspect"
+  )
+    Array.from(document.querySelectorAll(".focus"))
+      .at(-1)
+      ?.scrollIntoView({ block: "nearest" });
+}
+// Native fullscreen first. A window-sized view remains available if denied.
+function closeScreen() {
+  const box = document.querySelector(".screen.wide");
+  if (!box) return;
+  box.classList.remove("wide");
+  box.querySelector(".expand").textContent = "全画面で見る";
+  box.querySelector(".expand").focus({preventScroll:true});
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeScreen();
+});
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".expand");
+  if (!btn) return;
+  const box = btn.closest(".screen");
+  if (box.classList.contains("wide")) return closeScreen();
+  const video = box.querySelector("video");
+  try {
+    if (!video.requestFullscreen && video.webkitEnterFullscreen) return video.webkitEnterFullscreen();
+    await video.requestFullscreen();
+  } catch {
+    box.classList.add("wide");
+    btn.textContent = "元に戻す";
+  }
+});
+document.addEventListener("click", (e) => {
+  let el = e.target.closest("button[data-key]"),
+    a = e.target.closest("a");
+  if (a?.hash === "#content") {
+    e.preventDefault();
+    $("#content").focus();
+    return;
+  }
+  if (a) {
+    menu(false);
+    if (a.hash === location.hash) route();
+  }
+  if (el)
+    update(
+      el,
+      el.dataset.key,
+      el.dataset.key === "month" ? el.dataset.val : Number(el.dataset.val),
+    );
+});
+document.onchange = (e) => {
+  let el = e.target;
+  if (el.dataset.select)
+    update(el, el.id, el.id === "year" ? el.value : +el.value);
+};
+document.addEventListener("keydown", (e) => {
+  if (e.target.id === "query" && e.key === "Enter")
+    $("[data-key=find]").click();
+});
+document.addEventListener("scroll", () => ($("#tip").hidden = true));
+document.onpointermove = (e) => {
+  let el = e.target.closest("button[aria-label]"),
+    t = $("#tip");
+  t.hidden = !el || e.pointerType === "touch";
+  if (!t.hidden) {
+    t.textContent = el.getAttribute("aria-label");
+    t.style.left =
+      Math.min(innerWidth - t.offsetWidth - 8, e.clientX + 12) + "px";
+    t.style.top =
+      Math.min(innerHeight - t.offsetHeight - 8, e.clientY + 15) + "px";
+  }
+};
+onresize = () => resize?.();
+onhashchange = route;
+route();
+
+// Render into a detached 2160 × 2700 canvas for export.
+function poster(p) {
+  const el = document.createElement("canvas");
+  el.width = 2160;
+  el.height = 2700;
+  const g = el.getContext("2d");
+  g.scale(2, 2);
+  const box = (x, y, w, h, c = ink) => {
+    g.fillStyle = c;
+    g.fillRect(x, y, w, h);
+  };
+  function text(
+    t,
+    x,
+    y,
+    size,
+    c = ink,
+    font = sans,
+    align = "left",
+    max = 956,
+  ) {
+    g.fillStyle = c;
+    g.font = size + "px " + font;
+    g.textAlign = align;
+    g.fillText(t, x, y, max);
+  }
+  box(0, 0, 1080, 1350, paper);
+  text(
+    "PERSONAL READING ANALYTICS      /      A LIFE THROUGH BOOKS",
+    60,
+    69,
+    19,
+    ink,
+  );
+  text("PLATE   0" + (p + 1), 1020, 69, 20, red, sans, "right");
+  box(60, 92, 960, 2);
+  text(
+    [
+      "Reading History",
+      "Knowledge Landscape",
+      "Interest Evolution",
+      "Bookshelf Mosaic",
+      "Intellectual Journey",
+    ][p],
+    55,
+    197,
+    92,
+    ink,
+    serif,
+  );
+  text(
+    [
+      "登録の波と、読了のリズム",
+      "読了した本を、九つの分野にひらく",
+      "同じ期間を、三つの方法で読み比べる",
+      "一冊を一枚に。読了記録の色見本",
+      "記録から問いへ、五つの手がかり",
+    ][p],
+    60,
+    253,
+    29,
+    red,
+  );
+  let foot = [];
+  if (p === 0) {
+    text("5,032", 55, 402, 113, ink, serif);
+    text("登録", 346, 398, 27);
+    text("2,453", 547, 402, 113, red, serif);
+    text("読了", 843, 398, 27, red);
+    Y.forEach((y, i) => {
+      let a = A.years[y].n,
+        f = F.years[y].n,
+        x = 71 + i * 96;
+      box(x, 1020 - a * 0.64, 34, a * 0.64);
+      box(x + 35, 1020 - f * 0.64, 34, f * 0.64, red);
+      text(a, x + 15, 1006 - a * 0.64, 19, ink, sans, "center");
+      text(f, x + 53, 1006 - f * 0.64, 19, red, sans, "center");
+      text(y, x + 34, 1064, 23, ink, sans, "center");
+    });
+    box(60, 1020, 960, 1);
+    foot = [
+      "左は登録年、右は読了年別の件数。読了は「読み終わった」の行を集計。",
+      partial,
+    ];
+  }
+  if (p === 1) {
+    let items = F.f
+      .slice(0, 9)
+      .map((n, i) => ({ n, i }))
+      .sort((a, b) => b.n - a.n);
+    for (let [{ n, i }, x, y, w, h] of rects(items, 60, 310, 960, 772)) {
+      box(x, y, w - 3, h - 3, C[i]);
+      text(N[i], x + 14, y + 38, 22, "white", sans, "left", w - 28);
+      text(
+        n,
+        x + 12,
+        y + Math.min(h - 14, 113),
+        Math.min(65, h * 0.48),
+        "white",
+        serif,
+      );
+    }
+    foot = [
+      "面積は主分類が付いた読了2,429件の内訳。配置は意味距離を示さない。",
+      "全読了2,453件のうち保留23件、対象外1件。分類は書誌規則とAIによる推定。",
+    ];
+  }
+  if (p === 2) {
+    text("読了構成比の差　／　2019–22年 → 2023–25年", 60, 338, 30);
+    ["旧辞書", "書誌規則", "規則＋AI"].forEach((l, j) =>
+      text(l, 405 + 235 * j, 413, 24, ink, sans, "center"),
+    );
+    N.slice(0, 9).forEach((n, i) => {
+      let y = 471 + 69 * i;
+      box(60, y - 38, 960, 1, "#cfcfc5");
+      text(n, 60, y, 23);
+      for (let j = 0; j < 3; j++) {
+        let v = delta(i, j),
+          x = 405 + j * 235;
+        box(x, y + 7, 1, 16);
+        box(x, y + 9, +v * 15, 12, C[i]);
+        text(v, x, y, 27, ink, sans, "center");
+      }
+    });
+    foot = [
+      "単位はポイント。分母は各期の読了全件（1,089件、1,042件）。保留・対象外を含む。",
+      "数理・データは3方式とも低下。文学・芸術・表現は分類方式で方向が変わる。",
+    ];
+  }
+  if (p === 3) {
+    let j = 0;
+    F.f.forEach((n, i) => {
+      for (let v = 0; v < n; v++, j++)
+        tile(
+          g,
+          60 + (j % 68) * 14.1,
+          305 + Math.floor(j / 68) * 19.45,
+          12.9,
+          18.4,
+          i,
+          j,
+        );
+    });
+    text("2,453", 1020, 1102, 77, red, serif, "right");
+    foot = [
+      "1枚＝読了1件。主分野別の集計から生成。個々の装丁や読了順は再現していない。",
+      "推定分類済み2,429件、末尾のグレーは保留23件と対象外1件。",
+    ];
+  }
+  if (p === 4) {
+    let a = [
+      [
+        "5,032",
+        "観測　登録行",
+        "うち読了は2,453件。未設定2,433件の状態は不明。",
+      ],
+      ["9", "推定　読了の主分野数", "分類済み2,429件。保留23件、対象外1件。"],
+      [
+        "−4.79",
+        "傾向　数理・データの構成比差（ポイント）",
+        "140 / 1,089件から84 / 1,042件。3方式で低下。",
+      ],
+      [
+        "496",
+        "推定　親分野をまたぐ読了行",
+        "複数ラベルの共起。副分類の再現率は47.9%。",
+      ],
+      [
+        "526",
+        "探索　論点候補のあるレビュー",
+        "全1,263件。別分野の方法を借りて読むことがあるか。",
+      ],
+    ];
+    a.forEach(([v, k, t], i) => {
+      let y = 316 + i * 158;
+      box(60, y, 960, 1);
+      text(v, 60, y + 105, 84, red, serif);
+      text(k, 356, y + 60, 27);
+      text(t, 356, y + 108, 22, ink, sans, "left", 660);
+    });
+    foot = [
+      "期間比較は2019–22年と2023–25年の全読了が分母。分類は規則とAIによる推定。",
+      "論点の再現率は34.1%。検出数は関心の強さを示さない。レビュー執筆日は不明。",
+    ];
+  }
+  foot.forEach((t, i) => text(t, 60, 1160 + i * 40, 21));
+  box(60, 1244, 960, 2);
+  text("ブクログ　2026.12.12 取得　 /　 Personal Reading Analytics v1.0", 60, 1294, 19);
+  text("Fun is All You Need.", 1020, 1294, 25, red, serif, "right");
+  return el.toDataURL("image/png");
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-plate]");
+  if (!button) return;
+  const index = Number(button.dataset.plate);
+  const names = ["reading-history", "knowledge-landscape", "interest-evolution", "bookshelf-mosaic", "intellectual-journey"];
+  const link = document.createElement("a");
+  link.download = names[index] + ".png";
+  link.href = poster(index);
+  document.body.append(link);
+  link.click();
+  link.remove();
+});
+</script></body></html>
